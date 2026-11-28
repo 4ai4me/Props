@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  LESSON_TAB_METADATA,
+  ALL_LESSON_NUMBERS,
+  lessonLabel,
+  lessonBadge,
   mod,
   safeN,
   calc1,
@@ -729,5 +733,23 @@ test('Lesson access ON/OFF control helpers normalize, preset, and enforce studen
   });
 });
 
-
-
+test('화면 차시 번호: 3·4 → 3-1·3-2, 5·6·7 → 4-1·4-2·4-3 (내부 번호 1~7은 그대로)', () => {
+  assert.deepEqual(ALL_LESSON_NUMBERS, [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(
+    ALL_LESSON_NUMBERS.map((n) => lessonLabel(n)),
+    ['1차시', '2차시', '3-1차시', '3-2차시', '4-1차시', '4-2차시', '4-3차시']
+  );
+  assert.deepEqual(
+    ALL_LESSON_NUMBERS.map((n) => lessonBadge(n)),
+    ['01', '02', '03-1', '03-2', '04-1', '04-2', '04-3']
+  );
+  assert.deepEqual(
+    LESSON_TAB_METADATA.map((m) => m.num),
+    [1, 2, 3, 4, 5, 6, 7]
+  );
+  assert.equal(LESSON_TAB_METADATA[3].fullTitle, '귀류법 추리 (3-2차시)');
+  assert.equal(LESSON_TAB_METADATA[6].fullTitle, '절대부등식3 (4-3차시)');
+  // 모르는 번호는 그대로 표시 (오류로 화면이 깨지지 않게)
+  assert.equal(lessonLabel(9), '9차시');
+  assert.equal(lessonBadge(9), '9');
+});

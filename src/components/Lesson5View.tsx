@@ -1000,19 +1000,19 @@ export const Lesson5View: React.FC<Lesson5ViewProps> = ({
         <div className="space-y-6">
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
             <div className="text-xs font-bold text-blue-600">
-              STAGE 05 · 5차시 수사 종결 · 절대부등식1 성찰
+              STAGE 05 · 4-1차시 수사 종결 · 절대부등식1 성찰
             </div>
             <h3 className="mt-1 text-lg sm:text-xl font-extrabold text-slate-900">
               완전제곱식을 이용한 절대부등식 수사 완료!
             </h3>
             <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              5차시에서 증명한 두 문제(예제 3 변환 및 문제 3)를 되돌아보며 핵심 아이디어를 정리하고, 6차시(산술평균과 기하평균) 수사로 나아가 봅시다.
+              4-1차시에서 증명한 두 문제(예제 3 변환 및 문제 3)를 되돌아보며 핵심 아이디어를 정리하고, 4-2차시(산술평균과 기하평균) 수사로 나아가 봅시다.
             </p>
           </div>
 
           {/* Rubric Check Summary */}
           <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3">
-            <div className="text-sm font-bold text-slate-900">5차시 수사 점검표</div>
+            <div className="text-sm font-bold text-slate-900">4-1차시 수사 점검표</div>
             <div className="grid gap-2 sm:grid-cols-2 text-xs sm:text-sm">
               {[
                 ['1단계: (a, b) 대입 실험 3개 이상 & 실수 제곱 성질 확인', rubric[0]],
@@ -1089,7 +1089,7 @@ export const Lesson5View: React.FC<Lesson5ViewProps> = ({
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors shadow-xs"
             >
               <Sparkles className="h-4 w-4" />
-              6차시(절대부등식2 · 산술·기하평균) 수사로 이동
+              4-2차시(절대부등식2 · 산술·기하평균) 수사로 이동
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>

@@ -7,6 +7,7 @@ import {
   MathSymbolItem,
   applyMathSymbolInsertion,
   convertMathShorthand,
+  lessonBadge,
 } from '../utils/mathLogic';
 import {
   Keyboard,
@@ -344,7 +345,7 @@ export const MathSymbolInputBar: React.FC<MathSymbolInputBarProps> = ({ activeLe
           title="스마트 수학 기호·수식 입력기 열기"
         >
           <Keyboard className="h-4 w-4 text-sky-400" />
-          <span>수학 기호 입력기 (0{activeLesson}차시 맞춤)</span>
+          <span>수학 기호 입력기 ({lessonBadge(activeLesson)}차시 맞춤)</span>
           <Maximize2 className="h-3.5 w-3.5 text-slate-300" />
         </button>
       </div>
@@ -474,7 +475,7 @@ export const MathSymbolInputBar: React.FC<MathSymbolInputBarProps> = ({ activeLe
               <div className="rounded-xl bg-slate-900/80 border border-white/10 p-2.5">
                 <div className="font-bold text-sky-300 mb-1">3. 차시 추천 + 무제한 전체 탭</div>
                 <p className="text-slate-300">
-                  기본 줄에는 <strong>0{activeLesson}차시 핵심 기호</strong>가 표시되며,{' '}
+                  기본 줄에는 <strong>{lessonBadge(activeLesson)}차시 핵심 기호</strong>가 표시되며,{' '}
                   <strong>전체 기호·검색 펼치기</strong>를 누르면 모든 수학 기호를 제한 없이 입력할 수 있습니다.
                 </p>
               </div>
@@ -501,7 +502,7 @@ export const MathSymbolInputBar: React.FC<MathSymbolInputBarProps> = ({ activeLe
                     : 'bg-white/10 text-slate-300 hover:bg-white/15'
                 }`}
               >
-                ★ 0{activeLesson}차시 추천 ({lessonRecommended.length})
+                ★ {lessonBadge(activeLesson)}차시 추천 ({lessonRecommended.length})
               </button>
               {MATH_SYMBOL_CATEGORIES.map((cat) => (
                 <button
@@ -556,7 +557,7 @@ export const MathSymbolInputBar: React.FC<MathSymbolInputBarProps> = ({ activeLe
             {!isExpanded && (
               <span className="inline-flex items-center gap-1 rounded-lg bg-sky-500/15 border border-sky-400/30 px-2 py-1.5 text-[11px] font-extrabold text-sky-300 shrink-0">
                 <Sparkles className="h-3 w-3" />
-                0{activeLesson}차시 추천
+                {lessonBadge(activeLesson)}차시 추천
               </span>
             )}
 

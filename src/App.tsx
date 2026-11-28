@@ -17,6 +17,7 @@ import {
   STORAGE_KEY_LESSON_ACCESS,
   DEFAULT_LESSON_ACCESS,
   LESSON_TAB_METADATA,
+  lessonLabel,
   LessonAccessConfig,
   LessonTabNumber,
   STAGE_TITLES,
@@ -800,7 +801,7 @@ export default function App() {
       if (sessionMode === 'student' && !isLessonEnabled(lessonAccess, targetTab)) {
         const meta = LESSON_TAB_METADATA.find((m) => m.num === targetTab);
         showToast(
-          `현재 선생님이 ${meta ? meta.fullTitle : `${targetTab}차시`}를 비활성(잠금) 상태로 설정하여 선행 학습할 수 없습니다.`,
+          `현재 선생님이 ${meta ? meta.fullTitle : lessonLabel(targetTab)}를 비활성(잠금) 상태로 설정하여 선행 학습할 수 없습니다.`,
           'warn'
         );
         return;
@@ -1099,7 +1100,7 @@ export default function App() {
               {/* Hero Copy */}
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold text-sky-400 flex-wrap">
-                  <span>01 — 07차시 통합 탐구 프로젝트</span>
+                  <span>01 — 04차시 통합 탐구 프로젝트</span>
                   <span aria-hidden="true" className="text-slate-600">/</span>
                   <span className="text-slate-300">직접 증명 · 반례 탐색 · 대우법 · 귀류법 · 절대부등식(1·2·3)</span>
                 </div>
@@ -1114,7 +1115,7 @@ export default function App() {
                   수학 탐정단의 참·거짓 추리 및 증명 프로젝트
                 </p>
                 <p className="mt-2 text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-                  구체적인 숫자의 단서를 수집하고, 반례 수색과 대수적 증명(1·2차시)부터 대우법(3차시), 귀류법(4차시), 그리고 절대부등식의 증명(5·6·7차시)까지 단계별 힌트와 함께 완성해 보세요.
+                  구체적인 숫자의 단서를 수집하고, 반례 수색과 대수적 증명(1·2차시)부터 대우법(3-1차시), 귀류법(3-2차시), 그리고 절대부등식의 증명(4-1·4-2·4-3차시)까지 단계별 힌트와 함께 완성해 보세요.
                 </p>
               </div>
 
@@ -1123,7 +1124,7 @@ export default function App() {
                 <div className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-xs">
                   <div className="flex items-center justify-between text-xs text-slate-400 pb-3 border-b border-white/10">
                     <span className="font-semibold text-slate-200">핵심 증명 기법</span>
-                    <span className="mono text-sky-300">01 — 07차시</span>
+                    <span className="mono text-sky-300">01 — 04차시</span>
                   </div>
                   <div className="py-3 space-y-2 mono text-xs">
                     <div className="flex items-center justify-between gap-3 text-slate-300 whitespace-nowrap">
@@ -1210,7 +1211,7 @@ export default function App() {
                       나의 수사 진행 현황
                     </h3>
                     <span className="mono text-xs font-bold text-sky-200 bg-sky-950/70 border border-sky-400/30 px-2 py-0.5 rounded-md">
-                      1차시 {done1.filter(Boolean).length}/{STAGE_TITLES[1].length} · 2차시 {done2.filter(Boolean).length}/5 · 3차시 {done3.filter(Boolean).length}/5 · 4차시 {done4.filter(Boolean).length}/5 · 5차시 {done5.filter(Boolean).length}/5 · 6차시 {done6.filter(Boolean).length}/5 · 7차시 {done7.filter(Boolean).length}/5
+                      1차시 {done1.filter(Boolean).length}/{STAGE_TITLES[1].length} · 2차시 {done2.filter(Boolean).length}/5 · 3-1차시 {done3.filter(Boolean).length}/5 · 3-2차시 {done4.filter(Boolean).length}/5 · 4-1차시 {done5.filter(Boolean).length}/5 · 4-2차시 {done6.filter(Boolean).length}/5 · 4-3차시 {done7.filter(Boolean).length}/5
                     </span>
                   </div>
 
@@ -1424,11 +1425,11 @@ export default function App() {
                     <span className="font-bold text-blue-600">
                       {displayLessonTab === 1 && '01차시 · 교사 안내형 수사 (직접 증명)'}
                       {displayLessonTab === 2 && '02차시 · 학생 주도형 수사 (반례와 정당화)'}
-                      {displayLessonTab === 3 && '03차시 · 힌트 안내형 수사 (대우를 이용한 증명)'}
-                      {displayLessonTab === 4 && '04차시 · 힌트 안내형 수사 (귀류법을 이용한 증명)'}
-                      {displayLessonTab === 5 && '05차시 · 절대부등식1 (완전제곱식을 이용한 절대부등식의 증명)'}
-                      {displayLessonTab === 6 && '06차시 · 절대부등식2 (산술평균과 기하평균의 관계 증명)'}
-                      {displayLessonTab === 7 && '07차시 · 절대부등식3 (절댓값 기호를 포함한 부등식의 증명)'}
+                      {displayLessonTab === 3 && '03-1차시 · 힌트 안내형 수사 (대우를 이용한 증명)'}
+                      {displayLessonTab === 4 && '03-2차시 · 힌트 안내형 수사 (귀류법을 이용한 증명)'}
+                      {displayLessonTab === 5 && '04-1차시 · 절대부등식1 (완전제곱식을 이용한 절대부등식의 증명)'}
+                      {displayLessonTab === 6 && '04-2차시 · 절대부등식2 (산술평균과 기하평균의 관계 증명)'}
+                      {displayLessonTab === 7 && '04-3차시 · 절대부등식3 (절댓값 기호를 포함한 부등식의 증명)'}
                     </span>
                     <span className="font-semibold mono text-slate-600">
                       권장 시간 50분 · 단계 완료 {activeDone.filter(Boolean).length} / {STAGE_TITLES[displayLessonTab].length}
@@ -1525,7 +1526,7 @@ export default function App() {
                     MATH DETECTIVE WORKSHEET
                   </div>
                   <div className="text-lg font-extrabold mt-0.5">
-                    우연일까, 필연일까? ({displayLessonTab}차시 탐구 활동지)
+                    우연일까, 필연일까? ({lessonLabel(displayLessonTab)} 탐구 활동지)
                   </div>
                   <div className="text-xs text-slate-600 mt-1">
                     학생: {approvedProfile ? `${approvedProfile.school} ${v2FullLabel(approvedProfile)}` : `${student.group} ${student.code}`} · 출력일: {new Date().toLocaleDateString('ko-KR')}
@@ -1586,7 +1587,7 @@ export default function App() {
                           }
                           className="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-extrabold text-white shadow-xs transition-colors"
                         >
-                          <span>{studentRenderGate.redirectLesson}차시로 이동하기</span>
+                          <span>{lessonLabel(studentRenderGate.redirectLesson)}로 이동하기</span>
                         </button>
                       </div>
                     )}
@@ -1879,7 +1880,7 @@ export default function App() {
               <strong>평가 상태:</strong> {getTeacherEvaluationProgress(printingStudent).statusLabel} ({getTeacherEvaluationProgress(printingStudent).percent}%)
             </div>
 
-            <h3 className="text-lg font-bold pt-2">1. 탐구 활동 요약 (1 ~ 7차시)</h3>
+            <h3 className="text-lg font-bold pt-2">1. 탐구 활동 요약 (1 ~ 4차시)</h3>
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
               <strong>1차시 발견한 명제:</strong> {printingStudent.l1.claim || '미작성'}
             </div>
@@ -1910,86 +1911,86 @@ export default function App() {
                 : printingStudent.l2.proofText || '미작성'}
             </div>
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong>3차시 대우법 [문제 1·짝수]:</strong> {printingStudent.l3?.prob1ProofText || '미작성'}
+              <strong>3-1차시 대우법 [문제 1·짝수]:</strong> {printingStudent.l3?.prob1ProofText || '미작성'}
             </div>
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong>3차시 대우법 [문제 2·3의 배수]:</strong> {printingStudent.l3?.prob2ProofText || '미작성'}
+              <strong>3-1차시 대우법 [문제 2·3의 배수]:</strong> {printingStudent.l3?.prob2ProofText || '미작성'}
             </div>
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong><MathText text="4차시 귀류법 [문제 1·√2]:" /></strong>{' '}
+              <strong><MathText text="3-2차시 귀류법 [문제 1·√2]:" /></strong>{' '}
               <MathText text={printingStudent.l4?.prob1ProofText || '미작성'} />
             </div>
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong><MathText text="4차시 귀류법 [문제 2·1+√2]:" /></strong>{' '}
+              <strong><MathText text="3-2차시 귀류법 [문제 2·1+√2]:" /></strong>{' '}
               <MathText text={printingStudent.l4?.prob2ProofText || '미작성'} />
             </div>
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong>5차시 절대부등식1 [문제 1·a²+b²≥ab]:</strong>{' '}
+              <strong>4-1차시 절대부등식1 [문제 1·a²+b²≥ab]:</strong>{' '}
               <MathText text={printingStudent.l5?.prob1ProofText || '미작성'} />
             </div>
             {printingStudent.l5?.equalityReason && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>5차시 [등호 성립 조건 이유]:</strong> {printingStudent.l5.equalityReason}
+                <strong>4-1차시 [등호 성립 조건 이유]:</strong> {printingStudent.l5.equalityReason}
               </div>
             )}
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong>5차시 절대부등식1 [문제 2·(a+b)²≥4ab 외]:</strong>{' '}
+              <strong>4-1차시 절대부등식1 [문제 2·(a+b)²≥4ab 외]:</strong>{' '}
               <MathText text={printingStudent.l5?.prob2ProofText || '미작성'} />
             </div>
             {printingStudent.l5?.reflection1 && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>5차시 성찰 1:</strong> {printingStudent.l5.reflection1}
+                <strong>4-1차시 성찰 1:</strong> {printingStudent.l5.reflection1}
               </div>
             )}
             {printingStudent.l5?.reflection2 && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>5차시 성찰 2:</strong> {printingStudent.l5.reflection2}
+                <strong>4-1차시 성찰 2:</strong> {printingStudent.l5.reflection2}
               </div>
             )}
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong>6차시 절대부등식2 [문제 1·산술·기하평균]:</strong>{' '}
+              <strong>4-2차시 절대부등식2 [문제 1·산술·기하평균]:</strong>{' '}
               <MathText text={printingStudent.l6?.prob1ProofText || '미작성'} />
             </div>
             {printingStudent.l6?.harmonicReason && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>6차시 [조화평균 유도 이유]:</strong> {printingStudent.l6.harmonicReason}
+                <strong>4-2차시 [조화평균 유도 이유]:</strong> {printingStudent.l6.harmonicReason}
               </div>
             )}
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong>6차시 절대부등식2 [문제 2·역수·조화평균]:</strong>{' '}
+              <strong>4-2차시 절대부등식2 [문제 2·역수·조화평균]:</strong>{' '}
               <MathText text={printingStudent.l6?.prob2ProofText || '미작성'} />
             </div>
             {printingStudent.l6?.reflection1 && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>6차시 성찰 1:</strong> {printingStudent.l6.reflection1}
+                <strong>4-2차시 성찰 1:</strong> {printingStudent.l6.reflection1}
               </div>
             )}
             {printingStudent.l6?.reflection2 && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>6차시 성찰 2:</strong> {printingStudent.l6.reflection2}
+                <strong>4-2차시 성찰 2:</strong> {printingStudent.l6.reflection2}
               </div>
             )}
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong><MathText text="7차시 절대부등식3 [문제 1·|a+b|≤|a|+|b|]:" /></strong>{' '}
+              <strong><MathText text="4-3차시 절대부등식3 [문제 1·|a+b|≤|a|+|b|]:" /></strong>{' '}
               <MathText text={printingStudent.l7?.prob1ProofText || '미작성'} />
             </div>
             {printingStudent.l7?.absDiffReason && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>7차시 [절댓값의 차 부호 판별 이유]:</strong> {printingStudent.l7.absDiffReason}
+                <strong>4-3차시 [절댓값의 차 부호 판별 이유]:</strong> {printingStudent.l7.absDiffReason}
               </div>
             )}
             <div className="border-b border-[#ccd5df] py-2 text-sm whitespace-pre-wrap">
-              <strong><MathText text="7차시 절대부등식3 [문제 2·절댓값 차 부등식]:" /></strong>{' '}
+              <strong><MathText text="4-3차시 절대부등식3 [문제 2·절댓값 차 부등식]:" /></strong>{' '}
               <MathText text={printingStudent.l7?.prob2ProofText || '미작성'} />
             </div>
             {printingStudent.l7?.reflection1 && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>7차시 성찰 1:</strong> {printingStudent.l7.reflection1}
+                <strong>4-3차시 성찰 1:</strong> {printingStudent.l7.reflection1}
               </div>
             )}
             {printingStudent.l7?.reflection2 && (
               <div className="border-b border-[#ccd5df] py-1.5 text-xs sm:text-sm whitespace-pre-wrap text-slate-700">
-                <strong>7차시 성찰 2:</strong> {printingStudent.l7.reflection2}
+                <strong>4-3차시 성찰 2:</strong> {printingStudent.l7.reflection2}
               </div>
             )}
 

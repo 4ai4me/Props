@@ -540,7 +540,7 @@ export const PROOF4_PROB1_STEPS: ProofStepQuestion[] = [
     answer: 1,
     hints: [
       '등식 n² = 2m²에서 우변 2m²은 2 × (자연수) 꼴이므로 짝수입니다.',
-      '3차시 문제 1에서 증명했듯이, 자연수 n에 대하여 ‘n²이 짝수이면 n도 짝수’입니다.',
+      '3-1차시 문제 1에서 증명했듯이, 자연수 n에 대하여 ‘n²이 짝수이면 n도 짝수’입니다.',
       '따라서 n²이 짝수이므로 n도 짝수입니다.',
     ],
   },
@@ -1003,11 +1003,11 @@ export const LEGACY_EVAL_CRITERIA_COUNT = 4;
 export const EVAL_CRITERIA = [
   '규칙 발견·추측 (1차시)',
   '반례 탐색·검증 (2차시)',
-  '논리적 정당화 (3차시 대우법)',
-  '성찰·탐구 확장 (4차시 귀류법)',
-  '절대부등식1 증명 (5차시)',
-  '절대부등식2 증명 (6차시)',
-  '절대부등식3 증명 (7차시)',
+  '논리적 정당화 (3-1차시 대우법)',
+  '성찰·탐구 확장 (3-2차시 귀류법)',
+  '절대부등식1 증명 (4-1차시)',
+  '절대부등식2 증명 (4-2차시)',
+  '절대부등식3 증명 (4-3차시)',
 ] as const;
 
 export const EVAL_DESCRIPTIONS = [
@@ -2115,7 +2115,7 @@ export function createSampleTeacherDataset(): StudentRecord[] {
     prob2ProofText:
       '명제를 부정하여 1+√2가 유리수라 하면, 유리수 r에 대하여 1+√2 = r, 즉 √2 = r-1로 나타낼 수 있다. 이때 r과 1이 모두 유리수이므로 r-1도 유리수이다. 그런데 좌변의 √2는 유리수가 아니므로 모순이다. 따라서 1+√2는 유리수가 아니다.',
     reflection1: '직접 유리수가 아님을 보이기 어려울 때 결론을 부정하여 유리수라고 가정하면 분수나 등식으로 정리할 수 있어 모순을 명확히 이끌어낼 수 있었다.',
-    reflection2: '1~4차시를 통해 직접 증명, 반례 찾기, 대우 증명, 귀류법을 모두 경험하며 명제의 형태에 맞는 최적의 증명 전략을 선택하는 법을 배웠다.',
+    reflection2: '1~3차시를 통해 직접 증명, 반례 찾기, 대우 증명, 귀류법을 모두 경험하며 명제의 형태에 맞는 최적의 증명 전략을 선택하는 법을 배웠다.',
   };
   s1.l5 = {
     examples: [calc5Inequality(0, 0), calc5Inequality(2, 1), calc5Inequality(-1, 2)],
@@ -2177,10 +2177,10 @@ export function createSampleTeacherDataset(): StudentRecord[] {
     reflection1: '절댓값 기호가 있어 직접 빼기 어려울 때 양변이 0 이상임을 확인하고 제곱의 차를 이용하면 절댓값 기호가 제곱으로 풀려 쉽게 증명할 수 있었다.',
     reflection2: '|a+b| ≤ |a|+|b|는 ab ≥ 0일 때 등호가 성립하고, |a-b| ≤ |a|+|b|는 ab ≤ 0일 때 등호가 성립한다는 부호의 차이를 명확히 이해했다.',
   };
-  s1.teacherMemo = '1~7차시 모든 증명 기법(직접증명, 반례, 대우법, 귀류법, 절대부등식 1·2·3)을 완벽하게 연결하여 서술함. (5~7차시 추가 항목 평정 진행 중)';
+  s1.teacherMemo = '1~4차시 모든 증명 기법(직접증명, 반례, 대우법, 귀류법, 절대부등식 1·2·3)을 완벽하게 연결하여 서술함. (4-1~4-3차시 추가 항목 평정 진행 중)';
   s1.evaluation = {
     scores: [3, 3, 3, 3, null, null, null],
-    feedback: '관찰에서 추측, 반례 검증, 대우법·귀류법까지 논리적 연결이 매우 탄탄합니다. 새로 추가된 5~7차시 절대부등식 평정이 진행 중입니다.',
+    feedback: '관찰에서 추측, 반례 검증, 대우법·귀류법까지 논리적 연결이 매우 탄탄합니다. 새로 추가된 4-1~4-3차시 절대부등식 평정이 진행 중입니다.',
     nextStep: '코시-슈바르츠 부등식 (a²+b²)(x²+y²) ≥ (ax+by)²도 완전제곱식을 이용해 직접 증명해 보세요.',
     evaluatedLessonCount: 4,
   };
@@ -2251,11 +2251,11 @@ export function createSampleTeacherDataset(): StudentRecord[] {
     reflection1: '대우를 이용하면 결론을 부정한 조건에서 식을 시작할 수 있어서 편리했다.',
     reflection2: '3의 배수가 아닌 수는 나머지가 1과 2인 두 경우로 나누어 빠짐없이 조사해야 했다.',
   };
-  s2.teacherMemo = '1~4차시 평가 완료 후 5~7차시 절대부등식 차시가 추가되어 추가 평가 진행 중.';
+  s2.teacherMemo = '1~3차시 평가 완료 후 4-1~4-3차시 절대부등식 차시가 추가되어 추가 평가 진행 중.';
   s2.evaluation = {
     scores: [3, 2, 3, 3, null, null, null],
     feedback: '대우를 이용한 두 가지 증명을 경우 나누기까지 정확하게 수행했습니다.',
-    nextStep: '4차시 귀류법과 5~7차시 절대부등식 증명을 이어서 완성해 보세요.',
+    nextStep: '3-2차시 귀류법과 4-1~4-3차시 절대부등식 증명을 이어서 완성해 보세요.',
     evaluatedLessonCount: 4,
   };
 
@@ -2753,19 +2753,56 @@ export type LessonTabNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export const ALL_LESSON_NUMBERS: LessonTabNumber[] = [1, 2, 3, 4, 5, 6, 7];
 
+/**
+ * 화면에 보이는 차시 번호 (2026-11-28~).
+ * 내부 번호 1~7(저장 키 l1~l7, 차시 잠금 칸, 평가 점수 순서)은 그대로 쓰고, 학생·교사에게 보이는 번호만 바꿉니다.
+ *   3 → 3-1, 4 → 3-2 (3차시: 대우법·귀류법) / 5 → 4-1, 6 → 4-2, 7 → 4-3 (4차시: 절대부등식)
+ */
+export const LESSON_DISPLAY_NUMBER: Record<LessonTabNumber, string> = {
+  1: '1',
+  2: '2',
+  3: '3-1',
+  4: '3-2',
+  5: '4-1',
+  6: '4-2',
+  7: '4-3',
+};
+
+/** 앞에 0을 붙인 표시 번호 (예: 01, 02, 03-1) — 탭 배지·단계 머리글용 */
+export const LESSON_DISPLAY_BADGE: Record<LessonTabNumber, string> = {
+  1: '01',
+  2: '02',
+  3: '03-1',
+  4: '03-2',
+  5: '04-1',
+  6: '04-2',
+  7: '04-3',
+};
+
+/** 내부 번호 → "3-1차시" 같은 화면 표시. 모르는 번호는 그대로 "n차시". */
+export function lessonLabel(num: number): string {
+  const shown = LESSON_DISPLAY_NUMBER[num as LessonTabNumber];
+  return `${shown ?? num}차시`;
+}
+
+/** 내부 번호 → "03-1" 같은 배지 표시. 모르는 번호는 그대로. */
+export function lessonBadge(num: number): string {
+  return LESSON_DISPLAY_BADGE[num as LessonTabNumber] ?? String(num);
+}
+
 export const LESSON_TAB_METADATA: {
   num: LessonTabNumber;
   badge: string;
   shortTitle: string;
   fullTitle: string;
 }[] = [
-  { num: 1, badge: '01', shortTitle: '패턴의 비밀', fullTitle: '패턴의 비밀 (1차시)' },
-  { num: 2, badge: '02', shortTitle: '진실의 증명', fullTitle: '진실의 증명 (2차시)' },
-  { num: 3, badge: '03', shortTitle: '대우법 추리', fullTitle: '대우법 추리 (3차시)' },
-  { num: 4, badge: '04', shortTitle: '귀류법 추리', fullTitle: '귀류법 추리 (4차시)' },
-  { num: 5, badge: '05', shortTitle: '절대부등식1', fullTitle: '절대부등식1 (5차시)' },
-  { num: 6, badge: '06', shortTitle: '절대부등식2', fullTitle: '절대부등식2 (6차시)' },
-  { num: 7, badge: '07', shortTitle: '절대부등식3', fullTitle: '절대부등식3 (7차시)' },
+  { num: 1, badge: lessonBadge(1), shortTitle: '패턴의 비밀', fullTitle: `패턴의 비밀 (${lessonLabel(1)})` },
+  { num: 2, badge: lessonBadge(2), shortTitle: '진실의 증명', fullTitle: `진실의 증명 (${lessonLabel(2)})` },
+  { num: 3, badge: lessonBadge(3), shortTitle: '대우법 추리', fullTitle: `대우법 추리 (${lessonLabel(3)})` },
+  { num: 4, badge: lessonBadge(4), shortTitle: '귀류법 추리', fullTitle: `귀류법 추리 (${lessonLabel(4)})` },
+  { num: 5, badge: lessonBadge(5), shortTitle: '절대부등식1', fullTitle: `절대부등식1 (${lessonLabel(5)})` },
+  { num: 6, badge: lessonBadge(6), shortTitle: '절대부등식2', fullTitle: `절대부등식2 (${lessonLabel(6)})` },
+  { num: 7, badge: lessonBadge(7), shortTitle: '절대부등식3', fullTitle: `절대부등식3 (${lessonLabel(7)})` },
 ];
 
 export interface LessonAccessConfig {

@@ -25,6 +25,7 @@ import {
   StudentRecord,
   ALL_LESSON_NUMBERS,
   LESSON_TAB_METADATA,
+  lessonLabel,
   LessonAccessConfig,
   LessonAccessPreset,
   LessonTabNumber,
@@ -486,45 +487,45 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
       '2차시 수정',
       '2차시 성찰',
       '2차시 다음 질문',
-      '3차시 대우법 문제1 단계확인',
-      '3차시 대우법 문제1 증명서술',
-      '3차시 대우법 문제2 단계확인',
-      '3차시 대우법 문제2 증명서술',
-      '3차시 성찰1',
-      '3차시 성찰2',
-      '4차시 귀류법 문제1 단계확인',
-      '4차시 귀류법 문제1 증명서술',
-      '4차시 귀류법 문제2 단계확인',
-      '4차시 귀류법 문제2 증명서술',
-      '4차시 성찰1',
-      '4차시 성찰2',
-      '5차시 수치사례수',
-      '5차시 개념선택',
-      '5차시 절대부등식1 문제1 단계확인',
-      '5차시 절대부등식1 문제1 증명서술',
-      '5차시 등호성립이유',
-      '5차시 절대부등식1 문제2 단계확인',
-      '5차시 절대부등식1 문제2 증명서술',
-      '5차시 성찰1',
-      '5차시 성찰2',
-      '6차시 수치·기하사례수',
-      '6차시 개념선택',
-      '6차시 절대부등식2 문제1 단계확인',
-      '6차시 절대부등식2 문제1 증명서술',
-      '6차시 조화평균이유',
-      '6차시 절대부등식2 문제2 단계확인',
-      '6차시 절대부등식2 문제2 증명서술',
-      '6차시 성찰1',
-      '6차시 성찰2',
-      '7차시 수치사례수',
-      '7차시 개념선택',
-      '7차시 절대부등식3 문제1 단계확인',
-      '7차시 절대부등식3 문제1 증명서술',
-      '7차시 절댓값차이유',
-      '7차시 절대부등식3 문제2 단계확인',
-      '7차시 절대부등식3 문제2 증명서술',
-      '7차시 성찰1',
-      '7차시 성찰2',
+      '3-1차시 대우법 문제1 단계확인',
+      '3-1차시 대우법 문제1 증명서술',
+      '3-1차시 대우법 문제2 단계확인',
+      '3-1차시 대우법 문제2 증명서술',
+      '3-1차시 성찰1',
+      '3-1차시 성찰2',
+      '3-2차시 귀류법 문제1 단계확인',
+      '3-2차시 귀류법 문제1 증명서술',
+      '3-2차시 귀류법 문제2 단계확인',
+      '3-2차시 귀류법 문제2 증명서술',
+      '3-2차시 성찰1',
+      '3-2차시 성찰2',
+      '4-1차시 수치사례수',
+      '4-1차시 개념선택',
+      '4-1차시 절대부등식1 문제1 단계확인',
+      '4-1차시 절대부등식1 문제1 증명서술',
+      '4-1차시 등호성립이유',
+      '4-1차시 절대부등식1 문제2 단계확인',
+      '4-1차시 절대부등식1 문제2 증명서술',
+      '4-1차시 성찰1',
+      '4-1차시 성찰2',
+      '4-2차시 수치·기하사례수',
+      '4-2차시 개념선택',
+      '4-2차시 절대부등식2 문제1 단계확인',
+      '4-2차시 절대부등식2 문제1 증명서술',
+      '4-2차시 조화평균이유',
+      '4-2차시 절대부등식2 문제2 단계확인',
+      '4-2차시 절대부등식2 문제2 증명서술',
+      '4-2차시 성찰1',
+      '4-2차시 성찰2',
+      '4-3차시 수치사례수',
+      '4-3차시 개념선택',
+      '4-3차시 절대부등식3 문제1 단계확인',
+      '4-3차시 절대부등식3 문제1 증명서술',
+      '4-3차시 절댓값차이유',
+      '4-3차시 절대부등식3 문제2 단계확인',
+      '4-3차시 절대부등식3 문제2 증명서술',
+      '4-3차시 성찰1',
+      '4-3차시 성찰2',
       '교사 메모',
       '교사 평가 상태',
       '교사 평가 진행율(%)',
@@ -623,7 +624,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = '수학탐정단_1-7차시_학급응답.csv';
+    a.download = '수학탐정단_1-4차시_학급응답.csv';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -741,11 +742,11 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
     ['1차시 사례 4개 이상', records.filter((x) => x.l1.examples.length >= 4).length],
     ['1차시 증명 4단계 확인', records.filter((x) => x.l1.proofVerified.every(Boolean)).length],
     ['2차시 정당화 기록', records.filter((x) => evaluateRubricL2(x.l2)[4]).length],
-    ['3차시 대우법(문제 1·2) 완료', complete3],
-    ['4차시 귀류법(문제 1·2) 완료', complete4],
-    ['5차시 절대부등식1 완료', complete5],
-    ['6차시 절대부등식2 완료', complete6],
-    ['7차시 절대부등식3 완료', complete7],
+    ['3-1차시 대우법(문제 1·2) 완료', complete3],
+    ['3-2차시 귀류법(문제 1·2) 완료', complete4],
+    ['4-1차시 절대부등식1 완료', complete5],
+    ['4-2차시 절대부등식2 완료', complete6],
+    ['4-3차시 절대부등식3 완료', complete7],
   ];
 
   const decisions: [string, number, string][] = [
@@ -939,7 +940,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
       updatedBy: adminEmail,
     };
     const meta = LESSON_TAB_METADATA.find((m) => m.num === lessonNum);
-    const label = `${meta ? meta.fullTitle : `${lessonNum}차시`} ${
+    const label = `${meta ? meta.fullTitle : lessonLabel(lessonNum)} ${
       nextVal ? '활성화(열림)' : '비활성화(선행 잠금)'
     }`;
     const ok = await onUpdateLessonAccess(nextConfig, label);
@@ -1030,7 +1031,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                       : 'bg-indigo-50 text-indigo-800 border-indigo-200'
                   }`}
                 >
-                  현재 열림 {enabledLessonCount}개 / 전체 7차시
+                  현재 열림 {enabledLessonCount}개 / 전체 {ALL_LESSON_NUMBERS.length}개
                 </span>
               </h2>
             </div>
@@ -1040,7 +1041,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
           <div className="flex items-center gap-1.5 flex-wrap">
             <button
               type="button"
-              onClick={() => handleApplyLessonPreset('only1', '1차시만 열기 (2~7차시 잠금)')}
+              onClick={() => handleApplyLessonPreset('only1', '1차시만 열기 (2~4차시 잠금)')}
               className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-800 hover:bg-indigo-100 transition-colors"
             >
               <Lock className="h-3.5 w-3.5 text-indigo-600" />
@@ -1048,28 +1049,28 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => handleApplyLessonPreset('upTo2', '1~2차시 열기 (3~7차시 잠금)')}
+              onClick={() => handleApplyLessonPreset('upTo2', '1~2차시 열기 (3~4차시 잠금)')}
               className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-800 hover:bg-indigo-100 transition-colors"
             >
               1~2차시 열기
             </button>
             <button
               type="button"
-              onClick={() => handleApplyLessonPreset('upTo3', '1~3차시 열기 (4~7차시 잠금)')}
+              onClick={() => handleApplyLessonPreset('upTo3', '1~3-1차시 열기 (3-2~4-3차시 잠금)')}
+              className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-800 hover:bg-indigo-100 transition-colors"
+            >
+              1~3-1차시 열기
+            </button>
+            <button
+              type="button"
+              onClick={() => handleApplyLessonPreset('upTo4', '1~3차시 열기 (4차시 잠금)')}
               className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-800 hover:bg-indigo-100 transition-colors"
             >
               1~3차시 열기
             </button>
             <button
               type="button"
-              onClick={() => handleApplyLessonPreset('upTo4', '1~4차시 열기 (5~7차시 잠금)')}
-              className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-extrabold text-indigo-800 hover:bg-indigo-100 transition-colors"
-            >
-              1~4차시 열기
-            </button>
-            <button
-              type="button"
-              onClick={() => handleApplyLessonPreset('allOpen', '전체 차시 열기 (1~7차시 모두 활성)')}
+              onClick={() => handleApplyLessonPreset('allOpen', '전체 차시 열기 (1~4차시 모두 활성)')}
               className="inline-flex items-center gap-1 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-800 hover:bg-emerald-100 transition-colors"
             >
               <Unlock className="h-3.5 w-3.5 text-emerald-600" />
@@ -1124,12 +1125,12 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                 <span>
                   현재 잠금(OFF) 차시:{' '}
                   <strong className="text-rose-700">
-                    {lockedLessonNumbers.map((n) => `${n}차시`).join(', ')}
+                    {lockedLessonNumbers.map((n) => lessonLabel(n)).join(', ')}
                   </strong>{' '}
                   (학습자 진입·URL 우회·선행 입력 완전 차단 중)
                 </span>
               ) : (
-                <span>현재 1~7차시가 모두 열려 있습니다 (선행 제한 없음)</span>
+                <span>현재 1~4차시가 모두 열려 있습니다 (선행 제한 없음)</span>
               )}
               {lessonAccessLastSyncedAt && (
                 <span className="ml-2 mono text-slate-500">
@@ -1669,7 +1670,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
         {isControlsOpen && (
           <div className="mt-4 pt-4 border-t border-slate-100">
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              승인된 학생들이 작성한 1~7차시(직접증명 · 반례 · 대우법 · 귀류법 · 절대부등식1·2·3) 탐구 기록이 실시간으로 연동되며, 외부 JSON 파일을 추가로 불러오거나 CSV로 내려받을 수도 있습니다.
+              승인된 학생들이 작성한 1~4차시(직접증명 · 반례 · 대우법 · 귀류법 · 절대부등식1·2·3) 탐구 기록이 실시간으로 연동되며, 외부 JSON 파일을 추가로 불러오거나 CSV로 내려받을 수도 있습니다.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -1749,11 +1750,11 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                 [count, '수합 학생 (명)'],
                 [complete1, '1차시 완성'],
                 [complete2, '2차시 완성'],
-                [complete3, '3차시(대우) 완성'],
-                [complete4, '4차시(귀류) 완성'],
-                [complete5, '5차시(절대1) 완성'],
-                [complete6, '6차시(절대2) 완성'],
-                [complete7, '7차시(절대3) 완성'],
+                [complete3, '3-1차시(대우) 완성'],
+                [complete4, '3-2차시(귀류) 완성'],
+                [complete5, '4-1차시(절대1) 완성'],
+                [complete6, '4-2차시(절대2) 완성'],
+                [complete7, '4-3차시(절대3) 완성'],
               ].map(([num, label], idx) => (
                 <div
                   key={idx}
@@ -2126,9 +2127,9 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                     <th className="py-3 px-3.5 text-left">식별코드(학번·이름)</th>
                     <th className="py-3 px-3.5 text-left">1차시 사례/증명</th>
                     <th className="py-3 px-3.5 text-left">2차시 주제/판단</th>
-                    <th className="py-3 px-3.5 text-left">3차시 대우법</th>
-                    <th className="py-3 px-3.5 text-left">4차시 귀류법</th>
-                    <th className="py-3 px-3.5 text-left">5~7차시 절대부등식</th>
+                    <th className="py-3 px-3.5 text-left">3-1차시 대우법</th>
+                    <th className="py-3 px-3.5 text-left">3-2차시 귀류법</th>
+                    <th className="py-3 px-3.5 text-left">4-1~4-3차시 절대부등식</th>
                     <th className="py-3 px-3.5 text-left">교수자 평가 현황 (진행율)</th>
                     <th className="py-3 px-3.5 text-left">평가 및 비교</th>
                   </tr>
@@ -2178,7 +2179,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                                       ? 'bg-cyan-50 text-cyan-800 border-cyan-200'
                                       : 'bg-slate-100 text-slate-500 border-slate-200'
                                   }`}
-                                  title="5차시 절대부등식1: 사례 수, Step 4단계 확인, 증명 서술"
+                                  title="4-1차시 절대부등식1: 사례 수, Step 4단계 확인, 증명 서술"
                                 >
                                   5차 {x.l5?.examples?.length ?? 0}개·{x.l5?.prob1Verified?.filter(Boolean).length ?? 0}/4·{x.l5?.prob1ProofText ? '서술' : <UnwrittenMark />}
                                 </span>
@@ -2188,7 +2189,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                                       ? 'bg-teal-50 text-teal-800 border-teal-200'
                                       : 'bg-slate-100 text-slate-500 border-slate-200'
                                   }`}
-                                  title="6차시 산술·기하: 사례 수, Step 4단계 확인, 증명 서술"
+                                  title="4-2차시 산술·기하: 사례 수, Step 4단계 확인, 증명 서술"
                                 >
                                   6차 {x.l6?.examples?.length ?? 0}개·{x.l6?.prob1Verified?.filter(Boolean).length ?? 0}/4·{x.l6?.prob1ProofText ? '서술' : <UnwrittenMark />}
                                 </span>
@@ -2198,7 +2199,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                                       ? 'bg-rose-50 text-rose-800 border-rose-200'
                                       : 'bg-slate-100 text-slate-500 border-slate-200'
                                   }`}
-                                  title="7차시 절댓값 부등식: 사례 수, Step 4단계 확인, 증명 서술"
+                                  title="4-3차시 절댓값 부등식: 사례 수, Step 4단계 확인, 증명 서술"
                                 >
                                   7차 {x.l7?.examples?.length ?? 0}개·{x.l7?.prob1Verified?.filter(Boolean).length ?? 0}/4·{x.l7?.prob1ProofText ? '서술' : <UnwrittenMark />}
                                 </span>
@@ -2295,7 +2296,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
               <div ref={detailRef} className="mt-6 pt-6 border-t border-slate-200 space-y-4">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                    {selectedStudent.code || '미입력'} 학생의 1~7차시 종합 비교 ({selectedStudent.group || '학급 미입력'})
+                    {selectedStudent.code || '미입력'} 학생의 1~4차시 종합 비교 ({selectedStudent.group || '학급 미입력'})
                   </h3>
                   <div className="flex items-center gap-2">
                     <button
@@ -2375,7 +2376,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   </div>
 
                   <div className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-3">
-                    <div className="text-xs font-bold text-indigo-700">3차시 · 대우법 수사 (문제 1·2)</div>
+                    <div className="text-xs font-bold text-indigo-700">3-1차시 · 대우법 수사 (문제 1·2)</div>
                     {[
                       [
                         '문제 1 (n²이 짝수이면 n도 짝수) 증명',
@@ -2385,7 +2386,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         '문제 2 (n²이 3의 배수이면 n도 3의 배수) 증명',
                         `단계 확인: ${selectedStudent.l3?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l3?.prob2ProofText || '미작성'}`,
                       ],
-                      ['3차시 성찰', selectedStudent.l3?.reflection1],
+                      ['3-1차시 성찰', selectedStudent.l3?.reflection1],
                     ].map(([label, val]) => (
                       <div key={label}>
                         <div className="text-xs font-bold text-slate-700">{label}</div>
@@ -2397,7 +2398,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   </div>
 
                   <div className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-3">
-                    <div className="text-xs font-bold text-purple-700">4차시 · 귀류법 수사 (문제 1·2)</div>
+                    <div className="text-xs font-bold text-purple-700">3-2차시 · 귀류법 수사 (문제 1·2)</div>
                     {[
                       [
                         '문제 1 (√2는 유리수가 아니다) 증명',
@@ -2407,7 +2408,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         '문제 2 (1+√2는 유리수가 아니다) 증명',
                         `단계 확인: ${selectedStudent.l4?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l4?.prob2ProofText || '미작성'}`,
                       ],
-                      ['4차시 성찰', selectedStudent.l4?.reflection1],
+                      ['3-2차시 성찰', selectedStudent.l4?.reflection1],
                     ].map(([label, val]) => (
                       <div key={label}>
                         <div className="text-xs font-bold text-slate-700">
@@ -2422,7 +2423,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
 
                   <div className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-3">
                     <div className="text-xs font-bold text-cyan-700 flex items-center justify-between">
-                      <span>5차시 · 절대부등식1 수사 (완전제곱식)</span>
+                      <span>4-1차시 · 절대부등식1 수사 (완전제곱식)</span>
                       <span className="mono text-[11px] font-semibold text-cyan-800 bg-cyan-100/70 px-2 py-0.5 rounded">
                         사례 {selectedStudent.l5?.examples?.length ?? 0}개
                       </span>
@@ -2457,8 +2458,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         '문제 2 ((a+b)² ≥ 4ab 외) 증명 서술',
                         `단계 확인: ${selectedStudent.l5?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l5?.prob2ProofText || '미작성'}`,
                       ],
-                      ['5차시 성찰 1 (완전제곱식 증명)', selectedStudent.l5?.reflection1 || '미작성'],
-                      ['5차시 성찰 2 (등호 성립 조건 비교)', selectedStudent.l5?.reflection2 || '미작성'],
+                      ['4-1차시 성찰 1 (완전제곱식 증명)', selectedStudent.l5?.reflection1 || '미작성'],
+                      ['4-1차시 성찰 2 (등호 성립 조건 비교)', selectedStudent.l5?.reflection2 || '미작성'],
                     ].map(([label, val]) => (
                       <div key={label}>
                         <div className="text-xs font-bold text-slate-700">
@@ -2473,7 +2474,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
 
                   <div className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-3">
                     <div className="text-xs font-bold text-teal-700 flex items-center justify-between">
-                      <span>6차시 · 절대부등식2 수사 (산술·기하평균)</span>
+                      <span>4-2차시 · 절대부등식2 수사 (산술·기하평균)</span>
                       <span className="mono text-[11px] font-semibold text-teal-800 bg-teal-100/70 px-2 py-0.5 rounded">
                         사례 {selectedStudent.l6?.examples?.length ?? 0}개
                       </span>
@@ -2508,8 +2509,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         '문제 2 (a+1/a ≥ 2 외) 증명 서술',
                         `단계 확인: ${selectedStudent.l6?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l6?.prob2ProofText || '미작성'}`,
                       ],
-                      ['6차시 성찰 1 (양수 조건과 제곱근 변형)', selectedStudent.l6?.reflection1 || '미작성'],
-                      ['6차시 성찰 2 (산술·기하·조화평균 대소관계)', selectedStudent.l6?.reflection2 || '미작성'],
+                      ['4-2차시 성찰 1 (양수 조건과 제곱근 변형)', selectedStudent.l6?.reflection1 || '미작성'],
+                      ['4-2차시 성찰 2 (산술·기하·조화평균 대소관계)', selectedStudent.l6?.reflection2 || '미작성'],
                     ].map(([label, val]) => (
                       <div key={label}>
                         <div className="text-xs font-bold text-slate-700">
@@ -2524,7 +2525,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
 
                   <div className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-3 lg:col-span-2">
                     <div className="text-xs font-bold text-rose-700 flex items-center justify-between">
-                      <span>7차시 · 절대부등식3 수사 (절댓값 부등식)</span>
+                      <span>4-3차시 · 절대부등식3 수사 (절댓값 부등식)</span>
                       <span className="mono text-[11px] font-semibold text-rose-800 bg-rose-100/70 px-2 py-0.5 rounded">
                         사례 {selectedStudent.l7?.examples?.length ?? 0}개
                       </span>
@@ -2560,8 +2561,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                           '문제 2 (|a−b| ≤ |a|+|b| 외) 증명 서술',
                           `단계 확인: ${selectedStudent.l7?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l7?.prob2ProofText || '미작성'}`,
                         ],
-                        ['7차시 성찰 1 (절댓값 제곱의 차 원리)', selectedStudent.l7?.reflection1 || '미작성'],
-                        ['7차시 성찰 2 (부호 조건에 따른 등호 성립 차이)', selectedStudent.l7?.reflection2 || '미작성'],
+                        ['4-3차시 성찰 1 (절댓값 제곱의 차 원리)', selectedStudent.l7?.reflection1 || '미작성'],
+                        ['4-3차시 성찰 2 (부호 조건에 따른 등호 성립 차이)', selectedStudent.l7?.reflection2 || '미작성'],
                       ].map(([label, val]) => (
                         <div key={label}>
                           <div className="text-xs font-bold text-slate-700">
@@ -2891,7 +2892,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
                     <div className="text-xs font-bold text-indigo-700 flex items-center gap-1.5">
                       <span className="h-2 w-2 rounded-full bg-indigo-600" />
-                      3차시 · 힌트 안내형 수사 (대우법 문제 1·2)
+                      3-1차시 · 힌트 안내형 수사 (대우법 문제 1·2)
                     </div>
                     {[
                       [
@@ -2902,8 +2903,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         '문제 2 (n²이 3의 배수 → n도 3의 배수)',
                         `단계 확인: ${selectedStudent.l3?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l3?.prob2ProofText || '미작성'}`,
                       ],
-                      ['3차시 성찰 1', selectedStudent.l3?.reflection1],
-                      ['3차시 성찰 2', selectedStudent.l3?.reflection2],
+                      ['3-1차시 성찰 1', selectedStudent.l3?.reflection1],
+                      ['3-1차시 성찰 2', selectedStudent.l3?.reflection2],
                     ].map(([label, val]) => (
                       <div key={label}>
                         <div className="text-xs font-bold text-slate-700">{label}</div>
@@ -2917,7 +2918,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                   <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3">
                     <div className="text-xs font-bold text-purple-700 flex items-center gap-1.5">
                       <span className="h-2 w-2 rounded-full bg-purple-600" />
-                      4차시 · 힌트 안내형 수사 (귀류법 문제 1·2)
+                      3-2차시 · 힌트 안내형 수사 (귀류법 문제 1·2)
                     </div>
                     {[
                       [
@@ -2928,8 +2929,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         '문제 2 (1+√2는 유리수가 아니다)',
                         `단계 확인: ${selectedStudent.l4?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l4?.prob2ProofText || '미작성'}`,
                       ],
-                      ['4차시 성찰 1', selectedStudent.l4?.reflection1],
-                      ['4차시 성찰 2', selectedStudent.l4?.reflection2],
+                      ['3-2차시 성찰 1', selectedStudent.l4?.reflection1],
+                      ['3-2차시 성찰 2', selectedStudent.l4?.reflection2],
                     ].map(([label, val]) => (
                       <div key={label}>
                         <div className="text-xs font-bold text-slate-700">
@@ -2946,7 +2947,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                     <div className="text-xs font-bold text-cyan-700 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-cyan-600" />
-                        5차시 · 절대부등식1 (완전제곱식)
+                        4-1차시 · 절대부등식1 (완전제곱식)
                       </span>
                       <span className="mono text-[11px] font-semibold text-cyan-800 bg-cyan-100/70 px-2 py-0.5 rounded">
                         사례 {selectedStudent.l5?.examples?.length ?? 0}개
@@ -2982,8 +2983,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         '문제 2 ((a+b)² ≥ 4ab 외) 증명',
                         `단계 확인: ${selectedStudent.l5?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l5?.prob2ProofText || '미작성'}`,
                       ],
-                      ['5차시 성찰 1 (완전제곱식 증명)', selectedStudent.l5?.reflection1 || '미작성'],
-                      ['5차시 성찰 2 (등호 성립 조건 비교)', selectedStudent.l5?.reflection2 || '미작성'],
+                      ['4-1차시 성찰 1 (완전제곱식 증명)', selectedStudent.l5?.reflection1 || '미작성'],
+                      ['4-1차시 성찰 2 (등호 성립 조건 비교)', selectedStudent.l5?.reflection2 || '미작성'],
                     ].map(([label, val]) => (
                       <div key={label}>
                         <div className="text-xs font-bold text-slate-700">
@@ -3000,7 +3001,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                     <div className="text-xs font-bold text-teal-700 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-teal-600" />
-                        6차시 · 절대부등식2 (산술·기하평균)
+                        4-2차시 · 절대부등식2 (산술·기하평균)
                       </span>
                       <span className="mono text-[11px] font-semibold text-teal-800 bg-teal-100/70 px-2 py-0.5 rounded">
                         사례 {selectedStudent.l6?.examples?.length ?? 0}개
@@ -3036,8 +3037,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                         '문제 2 (a+1/a ≥ 2 외) 증명',
                         `단계 확인: ${selectedStudent.l6?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l6?.prob2ProofText || '미작성'}`,
                       ],
-                      ['6차시 성찰 1 (양수 조건과 제곱근 변형)', selectedStudent.l6?.reflection1 || '미작성'],
-                      ['6차시 성찰 2 (산술·기하·조화평균 대소관계)', selectedStudent.l6?.reflection2 || '미작성'],
+                      ['4-2차시 성찰 1 (양수 조건과 제곱근 변형)', selectedStudent.l6?.reflection1 || '미작성'],
+                      ['4-2차시 성찰 2 (산술·기하·조화평균 대소관계)', selectedStudent.l6?.reflection2 || '미작성'],
                     ].map(([label, val]) => (
                       <div key={label}>
                         <div className="text-xs font-bold text-slate-700">
@@ -3054,7 +3055,7 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                     <div className="text-xs font-bold text-rose-700 flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-rose-600" />
-                        7차시 · 절대부등식3 (절댓값 부등식)
+                        4-3차시 · 절대부등식3 (절댓값 부등식)
                       </span>
                       <span className="mono text-[11px] font-semibold text-rose-800 bg-rose-100/70 px-2 py-0.5 rounded">
                         사례 {selectedStudent.l7?.examples?.length ?? 0}개
@@ -3091,8 +3092,8 @@ export const TeacherView: React.FC<TeacherViewProps> = ({
                           '문제 2 (|a−b| ≤ |a|+|b| 외) 증명',
                           `단계 확인: ${selectedStudent.l7?.prob2Verified?.filter(Boolean).length ?? 0}/4\n${selectedStudent.l7?.prob2ProofText || '미작성'}`,
                         ],
-                        ['7차시 성찰 1 (절댓값 제곱의 차 원리)', selectedStudent.l7?.reflection1 || '미작성'],
-                        ['7차시 성찰 2 (부호 조건에 따른 등호 성립 차이)', selectedStudent.l7?.reflection2 || '미작성'],
+                        ['4-3차시 성찰 1 (절댓값 제곱의 차 원리)', selectedStudent.l7?.reflection1 || '미작성'],
+                        ['4-3차시 성찰 2 (부호 조건에 따른 등호 성립 차이)', selectedStudent.l7?.reflection2 || '미작성'],
                       ].map(([label, val]) => (
                         <div key={label}>
                           <div className="text-xs font-bold text-slate-700">

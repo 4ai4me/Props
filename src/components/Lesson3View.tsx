@@ -227,7 +227,7 @@ export const Lesson3View: React.FC<Lesson3ViewProps> = ({
       {/* STEP 0: 대우 단서 탐색 */}
       {step === 0 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">03차시 · 1 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-1차시 · 1 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             대우(Contrapositive) 단서 탐색
           </h2>
@@ -512,7 +512,7 @@ export const Lesson3View: React.FC<Lesson3ViewProps> = ({
       {/* STEP 1: 문제 1 증명 (짝수 대우법) */}
       {step === 1 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">03차시 · 2 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-1차시 · 2 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             [문제 1] 대우를 이용한 명제의 증명 (짝수·홀수)
           </h2>
@@ -682,7 +682,7 @@ export const Lesson3View: React.FC<Lesson3ViewProps> = ({
       {/* STEP 2: 3의 배수 단서 탐색 */}
       {step === 2 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">03차시 · 3 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-1차시 · 3 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             3으로 나눈 나머지 분류 탐색
           </h2>
@@ -950,7 +950,7 @@ export const Lesson3View: React.FC<Lesson3ViewProps> = ({
       {/* STEP 3: 문제 2 증명 (3의 배수 대우법) */}
       {step === 3 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">03차시 · 4 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-1차시 · 4 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             [문제 2] 대우를 이용한 명제의 증명 (3의 배수)
           </h2>
@@ -1120,12 +1120,12 @@ export const Lesson3View: React.FC<Lesson3ViewProps> = ({
       {/* STEP 4: 사건 종결·성찰 */}
       {step === 4 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">03차시 · 5 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-1차시 · 5 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             대우법 수사 종결 · 다음 사건 예고
           </h2>
           <p className="mt-1 text-sm sm:text-base text-slate-500">
-            대우를 이용한 두 가지 증명 사건을 돌아보고, 4차시 귀류법 수사로 나아갈 준비를 합시다.
+            대우를 이용한 두 가지 증명 사건을 돌아보고, 3-2차시 귀류법 수사로 나아갈 준비를 합시다.
           </p>
 
           <div className="mt-5 space-y-5">
@@ -1171,9 +1171,9 @@ export const Lesson3View: React.FC<Lesson3ViewProps> = ({
           </div>
 
           <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5">
-            <h3 className="text-lg font-extrabold text-slate-900">03차시 대우법 수사 기록 완료</h3>
+            <h3 className="text-lg font-extrabold text-slate-900">03-1차시 대우법 수사 기록 완료</h3>
             <p className="mt-1 text-sm text-slate-600">
-              문제 1에서 증명한 ‘n²이 짝수이면 n도 짝수이다’라는 성질은 4차시 귀류법 수사에서 결정적인 단서로 사용됩니다!
+              문제 1에서 증명한 ‘n²이 짝수이면 n도 짝수이다’라는 성질은 3-2차시 귀류법 수사에서 결정적인 단서로 사용됩니다!
             </p>
             <div className="mt-4">
               <button
@@ -1181,7 +1181,7 @@ export const Lesson3View: React.FC<Lesson3ViewProps> = ({
                 onClick={onGoToLesson4}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
               >
-                4차시 귀류법 사건 열기
+                3-2차시 귀류법 사건 열기
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>

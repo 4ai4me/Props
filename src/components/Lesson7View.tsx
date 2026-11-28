@@ -997,19 +997,19 @@ export const Lesson7View: React.FC<Lesson7ViewProps> = ({
         <div className="space-y-6">
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
             <div className="text-xs font-bold text-blue-600">
-              STAGE 05 · 7차시 수사 종결 · 명제의 증명 전체 프로젝트 완성
+              STAGE 05 · 4-3차시 수사 종결 · 명제의 증명 전체 프로젝트 완성
             </div>
             <h3 className="mt-1 text-lg sm:text-xl font-extrabold text-slate-900">
-              절댓값을 포함한 절대부등식 및 1~7차시 전체 수사 완료!
+              절댓값을 포함한 절대부등식 및 1~4차시 전체 수사 완료!
             </h3>
             <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              7차시에서 증명한 두 문제(예제 5 변환 및 문제 5)와 5~7차시 절대부등식 단원 전체를 돌아보며 최종 성찰을 남겨 보세요. 작성한 모든 내용은 클라우드에 실시간으로 자동 저장됩니다.
+              4-3차시에서 증명한 두 문제(예제 5 변환 및 문제 5)와 4-1~4-3차시 절대부등식 단원 전체를 돌아보며 최종 성찰을 남겨 보세요. 작성한 모든 내용은 클라우드에 실시간으로 자동 저장됩니다.
             </p>
           </div>
 
           {/* Rubric Check Summary */}
           <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-3">
-            <div className="text-sm font-bold text-slate-900">7차시 수사 점검표</div>
+            <div className="text-sm font-bold text-slate-900">4-3차시 수사 점검표</div>
             <div className="grid gap-2 sm:grid-cols-2 text-xs sm:text-sm">
               {[
                 ['1단계: 절댓값 (a, b) 대입 실험 3개 이상 & 제곱 차 원리 확인', rubric[0]],
@@ -1056,7 +1056,7 @@ export const Lesson7View: React.FC<Lesson7ViewProps> = ({
             <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2.5">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <label htmlFor="l7-ref2" className="text-sm sm:text-base font-bold text-slate-900">
-                  성찰 2. 5~7차시(완전제곱식, 산술·기하평균, 절댓값 부등식)를 통해 배운 절대부등식 증명의 핵심 원리를 정리해 보세요.
+                  성찰 2. 4-1~4-3차시(완전제곱식, 산술·기하평균, 절댓값 부등식)를 통해 배운 절대부등식 증명의 핵심 원리를 정리해 보세요.
                 </label>
                 <CharCountBadge text={state.reflection2} min={15} />
               </div>
@@ -1082,7 +1082,7 @@ export const Lesson7View: React.FC<Lesson7ViewProps> = ({
             </button>
             <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-emerald-900">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-              <span>1~7차시 모든 수학 탐정단 기록이 실시간 클라우드에 저장되었습니다!</span>
+              <span>1~4차시 모든 수학 탐정단 기록이 실시간 클라우드에 저장되었습니다!</span>
             </div>
           </div>
         </div>

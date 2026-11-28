@@ -51,7 +51,7 @@ const ONE_TO_ONE_YN: AnswerFormat = { kind: 'yesno', yes: '예 (O)', no: '아니
 /** 4~7차시 (Func·Props 공통 문항) */
 export const COMMON_L4_TO_L7: Record<'l4' | 'l5' | 'l6' | 'l7', LessonAnswerConfig> = {
   l4: {
-    title: '4차시 · 귀류법',
+    title: '3-2차시 · 귀류법',
     groups: [
       {
         title: '실험과 개념 확인',
@@ -92,7 +92,7 @@ export const COMMON_L4_TO_L7: Record<'l4' | 'l5' | 'l6' | 'l7', LessonAnswerConf
     ],
   },
   l5: {
-    title: '5차시 · 절대부등식 1 (완전제곱식)',
+    title: '4-1차시 · 절대부등식 1 (완전제곱식)',
     groups: [
       {
         title: '실험과 개념 확인',
@@ -144,7 +144,7 @@ export const COMMON_L4_TO_L7: Record<'l4' | 'l5' | 'l6' | 'l7', LessonAnswerConf
     ],
   },
   l6: {
-    title: '6차시 · 절대부등식 2 (산술·기하·조화평균)',
+    title: '4-2차시 · 절대부등식 2 (산술·기하·조화평균)',
     groups: [
       {
         title: '실험과 개념 확인',
@@ -196,7 +196,7 @@ export const COMMON_L4_TO_L7: Record<'l4' | 'l5' | 'l6' | 'l7', LessonAnswerConf
     ],
   },
   l7: {
-    title: '7차시 · 절대부등식 3 (절댓값)',
+    title: '4-3차시 · 절대부등식 3 (절댓값)',
     groups: [
       {
         title: '실험과 개념 확인',
@@ -387,7 +387,7 @@ export const LESSON_ANSWER_CONFIG: Record<LessonKey, LessonAnswerConfig> = {
     ],
   },
   l3: {
-    title: '3차시 · 대우를 이용한 증명',
+    title: '3-1차시 · 대우를 이용한 증명',
     groups: [
       {
         title: '실험과 개념 확인',

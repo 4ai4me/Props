@@ -202,7 +202,7 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
       {/* STEP 0: 귀류법 단서 탐색 */}
       {step === 0 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">04차시 · 1 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-2차시 · 1 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             귀류법(Proof by Contradiction) 단서 탐색
           </h2>
@@ -493,7 +493,7 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
       {/* STEP 1: 문제 1 증명 (√2는 유리수가 아니다) */}
       {step === 1 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">04차시 · 2 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-2차시 · 2 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             <MathText text="[문제 1] 귀류법을 이용한 명제의 증명 (√2)" />
           </h2>
@@ -664,7 +664,7 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
       {/* STEP 2: 무리수 성질 탐색 (1 + √2 사전 단서) */}
       {step === 2 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">04차시 · 3 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-2차시 · 3 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             유리수의 연산 닫힘 성질과 무리수 단서 연결
           </h2>
@@ -812,7 +812,7 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
       {/* STEP 3: 문제 2 증명 (1 + √2는 유리수가 아니다) */}
       {step === 3 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">04차시 · 4 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-2차시 · 4 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             <MathText text="[문제 2] 귀류법을 이용한 명제의 증명 (1 + √2)" />
           </h2>
@@ -983,9 +983,9 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
       {/* STEP 4: 전체 수사 종결 */}
       {step === 4 && (
         <div>
-          <div className="text-xs font-bold text-blue-600">04차시 · 5 / 5단계</div>
+          <div className="text-xs font-bold text-blue-600">03-2차시 · 5 / 5단계</div>
           <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-            귀류법 수사 및 1~4차시 전체 프로젝트 종결
+            귀류법 수사 및 1~3차시 전체 프로젝트 종결
           </h2>
           <p className="mt-1 text-sm sm:text-base text-slate-500">
             직접 증명, 반례 탐색, 대우법, 귀류법까지 수학 탐정단의 모든 수사 기법을 마스터했습니다.
@@ -1016,7 +1016,7 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
             <div>
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <label htmlFor="l4ref2" className="block text-sm font-bold text-slate-800">
-                  2. 대우를 이용한 증명(3차시)과 귀류법(4차시)은 각각 어떤 특징이 있는지 비교해 보세요. (20자 이상)
+                  2. 대우를 이용한 증명(3-1차시)과 귀류법(3-2차시)은 각각 어떤 특징이 있는지 비교해 보세요. (20자 이상)
                 </label>
                 <CharCountBadge current={state.reflection2.trim().length} min={20} />
               </div>
@@ -1040,11 +1040,11 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
                 <h3 className="text-lg font-extrabold text-emerald-950">
-                  04차시 귀류법 수사 완료 · 실시간 자동 제출
+                  03-2차시 귀류법 수사 완료 · 실시간 자동 제출
                 </h3>
               </div>
               <p className="mt-1.5 text-sm text-emerald-800">
-                작성한 귀류법 증명 보고서가 클라우드와 브라우저에 안전하게 보관되었습니다. 이어서 5차시(절대부등식1) 수사로 이동해 보세요!
+                작성한 귀류법 증명 보고서가 클라우드와 브라우저에 안전하게 보관되었습니다. 이어서 4-1차시(절대부등식1) 수사로 이동해 보세요!
               </p>
             </div>
             {onGoToLesson5 && (
@@ -1053,7 +1053,7 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
                 onClick={onGoToLesson5}
                 className="min-h-[44px] rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 whitespace-nowrap shrink-0 transition-colors"
               >
-                5차시(절대부등식1)로 이동 →
+                4-1차시(절대부등식1)로 이동 →
               </button>
             )}
           </div>
@@ -1087,7 +1087,7 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
             onClick={onGoToLesson5}
             className="min-h-[44px] rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
           >
-            5차시로 이동 →
+            4-1차시로 이동 →
           </button>
         ) : (
           <button
