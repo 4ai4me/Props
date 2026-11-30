@@ -650,7 +650,7 @@ export const Lesson4View: React.FC<Lesson4ViewProps> = ({
               rows={6}
               value={state.prob1ProofText}
               onChange={(e) => onUpdate((prev) => ({ ...prev, prob1ProofText: e.target.value }))}
-              placeholder="명제를 부정하여 √(2)가 …라 하면, 서로소인 두 자연수 m과 n에 대하여 √(2) = …으로 나타낼 수 있다. 양변을 제곱하면 … 이므로 …이다. 다시 n = 2k를 대입하면 … 이므로 …이다. 그런데 … 이므로 서로소임에 모순이다. 따라서 …"
+              placeholder="√(2)가 유리수라고 가정해 보자. 그러면 m, n이 서로소인 자연수일 때 √(2) = …로 쓸 수 있다. 이 식을 제곱해 정리하면 … 이므로 n은 …이다. n = 2k로 놓고 다시 정리하면 m도 …이다. m, n이 모두 …이면 처음 가정(서로소)과 맞지 않는다. 그러므로 …"
               className={`w-full rounded-xl border bg-white p-3.5 text-base text-slate-900 transition-colors ${getCharCountBorderClass(
                 state.prob1ProofText.trim().length,
                 40
