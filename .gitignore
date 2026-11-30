@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# AI Studio 작업 중 화면 캡처·업로드 이미지 (교과서 지면·학생 정보가 섞일 수 있어 올리지 않음)
+.aistudio/
